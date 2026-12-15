@@ -1,0 +1,29 @@
+# Private configuration and credentials
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.local
+credentials*.json
+secrets*.json
+
+# Builds, caches and the Windows browser profile
+.artifacts/
+画板运行数据/
+ClubSketchGuess/
+*.WebView2/
+你画AI猜·社团节/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.nupkg
+*.log
+*.wav
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+Thumbs.db
+.DS_Store

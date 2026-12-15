@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6ee">
+<title>你画 AI 猜 · 社团节</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<div class="shell" id="shell">
+  <header class="mast">
+    <div class="brand">
+      <svg class="pencil" aria-hidden="true" viewBox="0 0 72 64" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 57q10-13 18-6c5 7-12 11-7 3 7-8 27 14 45-1" fill="none"/>
+        <g transform="rotate(38 36 30)">
+          <path d="M25 38V10Q25 2 34 2H40Q48 2 48 10V38L36.5 57Z" fill="#ffcd36"/>
+          <path d="M25 38l6-3 5 3 6-3 6 3-11.5 19Z" fill="#ffeac7"/>
+          <path d="M25 14V9q0-7 9-7h6q8 0 8 7v5Z" fill="#ff8375"/>
+          <path d="M25 13h23v6H25Z" fill="white"/><path d="M36.5 20v16" stroke-width="2.5"/>
+          <path d="M32 50h9l-4.5 7Z" fill="currentColor"/>
+        </g>
+        <path d="M14 12l6 5M7 24l8 1M30 4l1 7" fill="none"/>
+      </svg>
+      <h1>你画<span>AI</span>猜</h1><i class="festival">社团节</i>
+    </div>
+    <div class="modebar host play-only">
+      <label class="select-wrap"><select id="mode" aria-label="选择题库"><option value="scene">社团挑战</option><option value="daily">日常题</option><option value="wild">脑洞题</option></select><i data-icon="down"></i></label>
+      <div class="levels" id="levels" aria-label="挑战难度"><button data-level="0" aria-pressed="true" title="画主角和一个特征">简单</button><button data-level="1" title="画主角和一个动作">普通</button><button data-level="2" title="画出 3 到 4 个细节">困难</button><button data-level="3" title="最多 7 条线索，挑战多层定语和状语">地狱</button></div>
+    </div>
+    <div id="showTag" class="badge demo-only"><i data-icon="film"></i><span>鼠标七笔 · 剧本演示</span></div>
+    <div class="actions">
+      <button id="demo" class="plain host play-only"><i data-icon="play"></i>看演示</button>
+      <button id="sound" class="plain host sq" title="开启音效和本机中文播报" aria-label="开启音效和本机中文播报"><i data-icon="mute"></i></button>
+      <button id="settings" class="outlined host play-only"><i data-icon="settings"></i><span>API 设置</span></button>
+      <button id="exitDemo" class="outlined host demo-only"><i data-icon="exit"></i>退出演示</button>
+      <button id="full" class="plain sq" title="全屏" aria-label="全屏"><i data-icon="full"></i></button>
+    </div>
+  </header>
+  <section class="ticket" id="ticket" aria-label="本轮题目">
+    <div class="ticket-id"><span id="ticketName">画题</span><b id="round">01</b></div>
+    <div class="prompt-area"><div id="word"></div><small id="caption" hidden></small></div>
+    <div class="ticket-tools host play-only">
+      <button id="edit" class="plain" title="现场改题"><i data-icon="edit"></i><span>改题</span></button>
+      <button id="hide" class="plain" title="隐藏或查看题目"><i data-icon="eyeOff"></i><span>藏题</span></button>
+    </div>
+    <div class="timer" id="timer"><i data-icon="timer"></i><b id="time">60</b><span>秒</span></div>
+    <div class="timeline"><div id="timebar"></div></div>
+  </section>
+  <main>
+    <article class="drawing">
+      <div class="paper" id="paper">
+        <canvas id="board" width="1440" height="900" aria-label="鼠标画板"></canvas>
+        <span class="stroke-flag" id="strokeFlag" hidden></span>
+        <div id="hint">
+          <svg class="sketch" viewBox="0 0 76 70" fill="none" stroke="#87809e" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-15 36 39)"><rect x="18" y="8" width="39" height="55" rx="19" fill="#f4f2ff"/><path d="M37 8v21H18V26Q19 8 37 8Z" fill="#ffe16b"/><path d="M37 29h20"/><rect x="34" y="17" width="6" height="12" rx="3" fill="white"/></g><path d="M6 15L12 20M17 4l2 7M4 28h6"/></svg>
+          <b id="hintTitle">按住鼠标左键，画下第一笔</b>
+          <span id="hintSub">落笔开始计时 · 右键撤销</span>
+        </div>
+      </div>
+      <div class="tools host play-only">
+        <div class="palette" id="palette" aria-label="画笔颜色"></div>
+        <label class="rainbow" title="自选颜色"><input type="color" id="ink" value="#22243b" aria-label="自选颜色"></label>
+        <div class="divider"></div>
+        <div id="widths" aria-label="笔触粗细">
+          <button data-size="3.2" aria-label="细笔" title="细笔"><i></i></button>
+          <button data-size="6" aria-label="中笔" title="中笔" aria-pressed="true"><i></i></button>
+          <button data-size="12" aria-label="粗笔" title="粗笔"><i></i></button>
+        </div>
+        <button class="plain sq" id="eraser" aria-label="橡皮擦" title="橡皮擦（E）" aria-pressed="false"><i data-icon="erase"></i></button>
+        <div class="tool-right">
+          <button id="undo" class="plain sq" aria-label="撤销" title="撤销（右键 / Ctrl+Z）"><i data-icon="undo"></i></button>
+          <button id="redo" class="plain sq" aria-label="重做" title="重做（Ctrl+Y）"><i data-icon="redo"></i></button>
+          <div class="divider"></div>
+          <button id="clearBtn" class="plain" aria-label="清空画板" title="清空画板（可撤销）"><i data-icon="bin"></i><span>清空</span></button>
+        </div>
+      </div>
+      <div class="demo-controls host demo-only">
+        <button id="pause" class="plain"><i data-icon="pause"></i><span>暂停</span></button>
+        <input id="seek" type="range" value="0" min="0" max="22000" step="50" aria-label="预演进度">
+        <span id="elapsed">0 / 16 秒</span><button id="replay" class="plain"><i data-icon="replay"></i>重播</button>
+        <button id="changeShow" class="plain" title="切换预演">看压轴</button>
+      </div>
+    </article>
+    <aside class="commentator">
+      <section class="live-top">
+        <div class="avatar" id="bot" aria-hidden="true"></div>
+        <div class="comment-title"><div class="speaker"><b id="speaker">AI 猜猜员</b><span id="stateDot"></span></div><div id="engine">离线脑补</div></div>
+        <div class="round-score" title="本场过关轮数"><i data-icon="cup"></i><span>过关</span><b id="score">0</b></div>
+      </section>
+      <div class="bubble" id="bubble"><span id="guess" role="status">我准备好了！</span></div>
+      <div class="clues" id="clues">
+        <div class="line"><b id="hitLabel">本轮猜中</b><b class="count" id="count">0 / 2</b><span id="target"></span><button class="host play-only" id="referee" title="手动补记或撤销命中">改判</button></div>
+        <div id="parts"></div>
+      </div>
+      <section class="past"><div class="line"><b id="pastTitle">猜过什么</b><span id="status"></span></div><div id="log"></div></section>
+      <div id="error" hidden role="alert"></div>
+      <div class="controls host play-only">
+        <div id="guessTools"><button id="ask" class="soft" hidden><i data-icon="spark"></i><span>现在猜</span></button></div>
+        <div class="finish"><button id="reveal" class="solid white"><i data-icon="flag"></i><span>揭晓</span></button><button id="souvenir" class="solid white" hidden><i data-icon="photo"></i>存图</button><button id="next" class="solid purple"><span>换一题</span><i data-icon="arrow"></i></button></div>
+      </div>
+      <div id="showNote" class="demo-only"></div>
+    </aside>
+  </main>
+</div>
+<dialog id="panel">
+  <div class="dialog-head"><h2>接入视觉模型</h2><button class="plain sq" id="close" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div id="fileInfo" hidden><p>双击同目录的「你画AI猜.exe」即可在同一个窗口接入模型。也可运行「启动你画AI猜.cmd」打开浏览器版。</p><a href="http://127.0.0.1:18761/#api">已启动浏览器版，进入 API 设置 →</a></div>
+  <div id="apiForm">
+    <label for="base">接口地址 · Base URL</label><input id="base" spellcheck="false" value="https://api.openai.com/v1" placeholder="https://你的服务商/v1">
+    <small>兼容 OpenAI Chat Completions，可粘贴完整接口地址。</small>
+    <label for="model">视觉模型 · Model</label><input id="model" spellcheck="false" value="gpt-5.4-mini" placeholder="填服务商提供的看图模型名">
+    <label for="key">密钥 · API Key</label><input id="key" type="password" autocomplete="off" placeholder="仅本页内存使用，刷新即清除">
+    <label id="envRow" hidden><input type="checkbox" id="envKey"> 使用本机 OPENAI_API_KEY（仅限 OpenAI 官方）</label>
+    <label for="freq">猜图频率</label><select id="freq"><option value="4">自动 · 停笔后猜，最快每 4 秒一次</option><option value="8">自动 · 停笔后猜，最快每 8 秒一次</option><option value="0">手动 · 点击「现在猜」才发送</option></select>
+    <p class="note">测试会发送一张示例图。启用后仅发送画布和通用猜图提示，题目在本机判分。请求可能产生费用。预演不发请求。</p>
+    <div id="testResult" role="status"></div>
+    <div class="dialog-actions"><button class="plain" id="offline">用离线版</button><button class="outlined" id="test">测试看图</button><button class="solid purple" id="enable">启用 API</button></div>
+  </div>
+</dialog>
+<dialog id="editor">
+  <div class="dialog-head"><h2>现场改题</h2><button class="plain sq" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div id="preview" class="mini-ticket"></div>
+  <form id="editForm"><div id="slotFields"></div>
+  <p class="note">先填主角，再加一个特征或动作。时间、地点和方式要搭配动作。「的」和标点自动补齐。近义说法可以用竖线隔开，如「食堂大妈|打饭阿姨」。</p>
+  <div class="dialog-actions"><button type="button" class="plain" id="shuffle"><i data-icon="shuffle"></i>换套修饰</button><button class="solid purple" type="submit">用这题开局</button></div></form>
+</dialog>
+<dialog id="judgePanel">
+  <div class="dialog-head"><h2>本轮改判</h2><button class="plain sq" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p class="note">同义词没认出或猜错也亮了格子？勾选本轮已猜中的部分，确认后更新本轮分数。</p>
+  <form id="judgeForm"><div id="choices"></div><div class="dialog-actions"><button class="solid purple" type="submit">确认判分</button></div></form>
+</dialog>
+<dialog id="confirmPanel">
+  <div class="dialog-head"><h2>结束这一题？</h2><button class="plain sq" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p id="confirmText">换题将清空画板和本轮进度。</p><div class="dialog-actions"><button class="plain" data-close>继续画</button><button class="solid purple" id="confirmGo">确认</button></div>
+</dialog>
+<dialog id="photoPanel">
+  <div class="dialog-head"><h2>本局纪念图</h2><button class="plain sq" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <canvas id="poster" width="1600" height="1000" aria-label="纪念图预览"></canvas>
+  <label for="quote" id="quoteLabel">选一句最想留下的猜法</label><select id="quote"></select>
+  <div class="dialog-actions"><button class="plain" data-close>返回</button><button class="solid purple" id="savePhoto"><i data-icon="photo"></i>保存到电脑</button></div>
+  <small id="saveResult" role="status"></small>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div id="confetti" aria-hidden="true"></div>
+<script>/* LOGIC */</script>
+</body></html>

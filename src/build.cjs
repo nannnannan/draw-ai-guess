@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs');
+const path=require('node:path');
+const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8').replace(/^\uFEFF/,'').trim();
+const scripts=['classic.js','stories.js','festival.js','art.js','paint.js','view.js','api.js','illustration.js','mouse-demo.js','show.js','poster.js','game.js'];
+const source=scripts.map(f=>'// '+f+'\n'+read(f)).join('\n\n');
+const js="(function(){\n'use strict';\nconst $=id=>document.getElementById(id);\n"+source+"\n})();";
+new Function(js);
+if(/<\/script/i.test(js))throw Error('Embedded script closing tag.');
+const styles=['base.css','desk.css','theme.css','festival.css'].map(read).join('\n');
+const html=read('index.html').replace('/* STYLES */',()=>styles).replace('/* LOGIC */',()=>js)+'\n';
+const out=path.resolve(__dirname,'..','你画AI猜.html');
+fs.writeFileSync(out,html);
+console.log('Built '+path.basename(out)+' ('+Buffer.byteLength(html)+' bytes)');

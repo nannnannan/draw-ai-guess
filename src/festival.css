@@ -1,0 +1,29 @@
+.stroke-flag{position:absolute;top:13px;left:15px;display:inline-flex;align-items:center;gap:7px;pointer-events:none;user-select:none;color:#5846ba;background:#efeaffed;border-radius:9px;padding:6px 11px;font-size:var(--small);font-weight:700}
+#strokeFlag{font-size:clamp(16px,1.35vw,25px);background:#ffea97;box-shadow:2px 2px var(--ink);border:2px solid var(--ink);color:var(--ink);top:4%;left:3%}
+#target{color:#534977;font-size:var(--small);font-weight:700;white-space:nowrap;background:#ffffff8f;border-radius:7px;padding:2px 7px}
+#target.pass{color:#155333;background:#b4efcc}
+.clues .line{flex-wrap:wrap;row-gap:6px}
+#hitLabel{white-space:nowrap}
+#ticket.pass:not(.revealed) #caption{color:#164b34}
+#ticket.revealed.pass:not(.won){background:#c4f4dd}
+#ticket .prompt-area{overflow-wrap:anywhere}
+#ticket #caption{line-height:1.45}
+#hint b{color:#665e84}
+#changeShow{font-size:14px;border:1.5px solid var(--ink);height:35px}
+#word .chunk.solved{padding-inline:.06em}
+#demo{color:#4231ca}
+#levels [data-level="3"][aria-pressed=true]{background:#9e3142}
+#levels [data-level="0"][aria-pressed=true]{background:#274c46}
+@media(min-width:1161px){.levels button{padding-inline:.78em}}
+@media(max-width:1160px){.mast{gap:12px}}
+@media(max-width:980px){.ticket-tools{gap:2px}.actions #settings{font-size:13px;padding-inline:7px}.mast{gap:9px}.levels button{padding-inline:.65em}.modebar{gap:6px}.brand{gap:4px}#target{font-size:12px;padding:2px 5px}}
+@media(max-width:900px){.actions #settings span{display:none}.actions #settings{width:35px}#changeShow{font-size:13px;padding-inline:6px}.demo-controls{gap:6px}}
+@media(max-width:780px){.demo-controls #elapsed{display:none}}
+@media(max-width:675px){.levels button{padding-inline:.75em}.demo-controls #changeShow{height:30px}}
+@media(max-width:420px){.levels button{padding-inline:.52em}.select-wrap select{padding-left:9px;padding-right:24px}.select-wrap i{right:5px}.ticket-tools .plain{padding-inline:3px}.ticket{gap:6px 8px}}
+@media(max-height:615px) and (min-width:860px){
+  .shell{min-height:520px}.commentator{padding:12px;gap:8px}
+  .ticket{min-height:67px}.paper{min-height:0}.mast{padding-top:8px}
+  .bubble{font-size:17px;padding:10px 12px}.avatar{width:53px}.past{min-height:35px}
+  .tools{height:48px}.line{font-size:13px}.part{padding:7px 0}.controls .soft{height:32px}
+}

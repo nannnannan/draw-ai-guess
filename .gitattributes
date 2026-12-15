@@ -1,0 +1,8 @@
+# Preserve the exact bytes used by the self-contained HTML and the Windows build.
+* -text
+*.md text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.ico binary
+*.mp4 binary
+*.png binary
